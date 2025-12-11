@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Show Control — Browser → TouchDesigner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="title">Show Control</div>
+      <div class="status">
+        <span class="tiny">TD WebSocket:</span>
+        <span id="wsDot" class="dot"></span>
+        <span id="wsLabel" class="tiny">disconnected</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Left: Timeline -->
+      <section class="panel">
+        <h2>Timeline</h2>
+        <div class="row mb-12 j-between">
+          <div>
+            <button class="primary" id="btnPlay">Play</button>
+            <button id="btnPause">Pause</button>
+            <button class="ghost" id="btnRestart">Restart</button>
+          </div>
+          <div>
+            <!-- Loop toggle: color indicates state (ON = accent) -->
+            <button class="toggle" id="tglLoop" aria-pressed="false">Loop</button>
+          </div>
+        </div>
+
+        <!-- Click on the bar to seek -->
+        <div class="timeline">
+          <div id="progress" class="progress"></div>
+        </div>
+        <div class="row tiny mt-8">
+          <span id="tc">00:00:00 / 00:25:00</span>
+        </div>
+      </section>
+
+      <!-- Right: Projectors (fused toggles) -->
+      <aside class="panel">
+        <div class="row j-between a-center mb-8">
+          <h2 class="m-0">Projectors</h2>
+          <label class="tiny"><input type="checkbox" id="linkAll"> Link all</label>
+        </div>
+
+        <div class="cards">
+          <!-- Projector 1 -->
+          <div class="card">
+            <h3>Projector 1 <span class="tiny">ID: 1</span></h3>
+            <div class="grid-2">
+              <button class="toggle danger" aria-pressed="false" data-role="power"  data-pid="1">Power Off</button>
+              <button class="toggle"        aria-pressed="false" data-role="shutter" data-pid="1">Shutter Off</button>
+            </div>
+          </div>
+
+          <!-- Projector 2 -->
+          <div class="card">
+            <h3>Projector 2 <span class="tiny">ID: 2</span></h3>
+            <div class="grid-2">
+              <button class="toggle danger" aria-pressed="false" data-role="power"  data-pid="2">Power Off</button>
+              <button class="toggle"        aria-pressed="false" data-role="shutter" data-pid="2">Shutter Off</button>
+            </div>
+          </div>
+
+          <!-- Projector 3 -->
+          <div class="card">
+            <h3>Projector 3 <span class="tiny">ID: 3</span></h3>
+            <div class="grid-2">
+              <button class="toggle danger" aria-pressed="false" data-role="power"  data-pid="3">Power Off</button>
+              <button class="toggle"        aria-pressed="false" data-role="shutter" data-pid="3">Shutter Off</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Cues: own section -->
+      <section class="panel">
+        <h2>Cues</h2>
+        <div class="row">
+          <button class="toggle ok"     id="tglWhite" aria-pressed="false">All White</button>
+          <button class="toggle danger" id="tglBlack" aria-pressed="false">Blackout</button>
+          <button class="toggle"        id="tglCal"   aria-pressed="false">Calibration</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Client logic -->
+  <script src="client.js"></script>
+</body>
+</html>
