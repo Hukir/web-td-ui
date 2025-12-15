@@ -1,0 +1,7 @@
+# If scripts are blocked in this session:
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+# Then:
+.\serve.ps1
+# or with custom port/dir:
+.\serve.ps1 -Port 8080 -Dir .\www
